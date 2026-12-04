@@ -1,0 +1,458 @@
+/* Pengaturan Dasar & Tema Warna (Hitam & Kuning Khas Grida) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f4f9;
+  color: #14213d;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header & Navbar */
+header {
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fca311;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+  background-color: #fca311;
+  color: #000;
+}
+
+.btn-login-nav {
+  background-color: #fca311;
+  color: #000 !important;
+  font-weight: bold;
+}
+
+/* Konten Utama */
+main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bagian Judul & Kartu Grid */
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #000;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  width: 60px;
+  height: 4px;
+  background: #fca311;
+  display: block;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Hero Beranda */
+.hero {
+  background: #fca311;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+/* Form Login */
+.login-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #000;
+  color: #fca311;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Panel Kontrol Admin */
+.admin-panel {
+  background: #000;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.btn-admin {
+  padding: 10px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-edit { background: #fca311; color: #000; }
+.btn-save { background: #28a745; color: #fff; }
+.btn-logout { background: #dc3545; color: #fff; }
+
+/* Indikator Elemen Aktif Diedit */
+.editable-active {
+  outline: 2px dashed #007bff !important;
+  background-color: rgba(0, 123, 255, 0.05);
+  cursor: text;
+}
+
+/* Tabel Jadwal Storing */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #000;
+  color: #fca311;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  color: #fca311;
+  font-size: 14px;
+  margin-top: auto;
+}
+/* =========================================================
+   STYLING KOLOM / KOTAK RAPI SHOPEE GRIDA
+   ========================================================= */
+.shopee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.shopee-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid #000000; /* Garis Kotak Hitam */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shopee-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(252, 163, 17, 0.35); /* Efek Glowing Kuning saat Hover */
+}
+
+.shopee-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 2px solid #000000;
+}
+
+.badge-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #000000;
+  color: #fca311;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #fca311;
+  z-index: 2;
+}
+
+.shopee-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #ffffff;
+}
+
+.shopee-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.shopee-desc {
+  font-size: 13px;
+  color: #444444;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.shopee-rating {
+  font-size: 13px;
+  color: #000000;
+  font-weight: 600;
+  margin-bottom: 12px;
+  background: #fff8e7;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.shopee-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px dashed #fca311;
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.shopee-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #d90429;
+}
+
+.btn-buy {
+  background: #fca311;
+  color: #000000;
+  border: 1.5px solid #000000;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-buy:hover {
+  background: #000000;
+  color: #fca311;
+}
+
+/* Modal / Pop-up Produk */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+  border: 3px solid #fca311;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px; right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #000000;
+  font-weight: bold;
+}
+
+.close-modal:hover { color: #fca311; }
+
+.modal-body {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.modal-img-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.modal-img-container img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #000000;
+}
+
+.modal-info {
+  flex: 1.2;
+  min-width: 220px;
+}
+
+.modal-price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #d90429;
+  margin: 8px 0;
+}
+
+.btn-confirm-buy {
+  width: 100%;
+  background: #25d366;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-confirm-buy:hover { background: #1eb857; }

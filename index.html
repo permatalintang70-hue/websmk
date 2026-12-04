@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Resmi SMKS PGRI 2 GENENG</title>
+  <!-- Menghubungkan file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="brand">🎓 SMKS PGRI 2 GENENG</div>
+    <nav>
+      <a class="nav-link active" onclick="switchTab('beranda')">Beranda</a>
+      <a class="nav-link" onclick="switchTab('shopee')">Shopee Grida</a>
+      <a class="nav-link" onclick="switchTab('jadwal')">Jadwal Storing</a>
+      <a class="nav-link btn-login-nav" id="navLoginBtn" onclick="switchTab('login')">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Panel Administrator (Muncul saat Berhasil Login) -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+      <h3>🛠️ Panel Administrator</h3>
+      <p>Anda masuk sebagai Admin. Klik tombol di bawah untuk mengedit teks atau mengganti gambar secara langsung.</p>
+      <button class="btn-admin btn-edit" id="btnToggleEdit" onclick="toggleEditMode()">✏️ Aktifkan Mode Edit</button>
+      <button class="btn-admin btn-save" onclick="saveChanges()">💾 Simpan Perubahan</button>
+      <button class="btn-admin btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- TAB 1: BERANDA -->
+    <div id="beranda" class="tab-content active">
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1 class="editable">Selamat Datang di SMKS PGRI 2 GENENG</h1>
+        <p class="editable">Mewujudkan Sekolah Menengah Kejuruan yang Unggul, Berkarakter, Kompeten, dan Siap Kerja di Dunia Industri.</p>
+      </section>
+
+      <!-- Section Identitas Sekolah Lengkap -->
+      <h2 class="section-title">Identitas & Profil Sekolah</h2>
+      
+      <!-- Grid Profil & Akreditasi -->
+      <div class="grid-container" style="margin-bottom: 25px;">
+        <!-- Card Informasi Profil & Alamat -->
+        <div class="info-card">
+          <h3 class="info-title">📍 Profil & Lokasi Sekolah</h3>
+          <ul class="info-list">
+            <li><strong>Nama Sekolah:</strong> <span class="editable">SMK PGRI 2 GENENG</span></li>
+            <li><strong>NPSN:</strong> <span class="editable">20508449</span></li>
+            <li><strong>Alamat Lengkap:</strong> <span class="editable">Jl. Raya Geneng, Kec. Geneng, Kab. Ngawi, Jawa Timur</span></li>
+            <li><strong>Email Resmi:</strong> <span class="editable">smkpgri2gng@gmail.com</span></li>
+            <li><strong>Telepon / WA:</strong> <span class="editable">(0351) 746272</span></li>
+            <li><strong>Status Sekolah:</strong> <span class="editable">Swasta (Di bawah naungan YPLP Dasmen PGRI)</span></li>
+          </ul>
+        </div>
+
+        <!-- Card Akreditasi & Status -->
+        <div class="info-card">
+          <h3 class="info-title">🏆 Status Akreditasi & Keunggulan</h3>
+          <div class="accreditation-badge">
+            <span class="badge-letter editable">A</span>
+            <div style="text-align: left;">
+              <strong class="editable" style="font-size: 18px; display: block; color: #000;">Terakreditasi A (Unggul)</strong>
+              <small class="editable" style="color: #666;">Berdasarkan Sertifikat BAN-S/M Terbaru</small>
+            </div>
+          </div>
+          <ul class="info-list" style="margin-top: 15px;">
+            <li><strong>Kepala Sekolah:</strong> <span class="editable">Ervina Vialia Kresna, ST,MM</span></li>
+            <li><strong>Tahun Berdiri:</strong> <span class="editable">1968</span></li>
+            <li><strong>Jam Pembelajaran:</strong> <span class="editable">Senin - Jumat (07.00 - 14.00 WIB)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visi & Misi Sekolah -->
+      <div class="info-card" style="margin-bottom: 40px;">
+        <h3 class="info-title">🎯 Visi & Misi Sekolah</h3>
+        <div style="margin-bottom: 15px;">
+          <h4 style="color: #000; margin-bottom: 5px;">VISI:</h4>
+          <p class="editable" style="line-height: 1.6; background: #fff3cd; padding: 12px; border-left: 4px solid #fca311; border-radius: 4px;">
+            "Mewujudkan peserta didik yang kompeten, berkarakter, inovatif, berprestasi, dan berjiwa wirausaha untuk berdaya saing dalam kebekerjaan dan pengembangan ekonomi lokal."
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #000; margin-bottom: 5px;">MISI:</h4>
+          <ol class="editable-list editable" style="padding-left: 20px; line-height: 1.8;">
+            <li>Menanamkan nilai-nilai Ketuhanan dan moral peserta didik yang jujur, bertanggung jawab, dan profesional.</li>
+            <li>Menerapkan pendidikan berbasis proyek dan Teaching Factory yang berorientasi pada kompetensi dunia kerja, kemandirian, dan semangat kewirausahaan.</li>
+            <li>Mengoptimalkan Unit Produksi/Jasa sebagai pusat inovasi produk dan pelatihan kewirausahaan sebagai solusi nyata bagi tantangan industri serta kebutuhan esensial masyarakat lokal.</li>
+            <li>Menjalin dan memperkuat kolaborasi strategis dengan Dunia Usaha, Dunia Industri, Dunia Kerja (DUDIKA), Dinas Tenaga Kerja, serta Dinas Koperasi & UKM untuk sinergi pengembangan SDM dan karya inovasi.</li>
+            <li>Menerapkan standar kompetensi Link and Match yang relevan dengan kebutuhan industri untuk memastikan kesiapan kerja dan daya saing lulusan.</li>
+            <li>Menjadikan sekolah sebagai pusat informasi dan pengembangan bakat, serta potensi peserta didik dalam bidang inovasi dan kewirausahaan.</li>
+            <li>Meningkatkan kualitas Sumber Daya Manusia (guru dan tenaga kependidikan), serta sarana prasarana yang modern dan representatif untuk mendukung proses pembelajaran inovatif.</li>
+            <li>Mewujudkan lingkungan sekolah yang hijau, bersih, sehat, serta mengedukasi peserta didik tentang pentingnya pengolahan limbah dan keberlanjutan lingkungan.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Statistik Sekolah -->
+      <div class="stats-container" style="margin-bottom: 40px;">
+        <div class="stat-box">
+          <h3 class="editable">250</h3>
+          <p class="editable">Siswa Aktif</p>
+        </div>
+        <div class="stat-box">
+          <h3 class="editable">40</h3>
+          <p class="editable">Guru & Staf Pengajar</p>
+        </div>
+        <div class="stat-box">
+          <h3 class="editable">4</h3>
+          <p class="editable">Program Keahlian</p>
+        </div>
+        <div class="stat-box">
+          <h3 class="editable">4</h3>
+          <p class="editable">Mitra Industri (DUDI)</p>
+        </div>
+      </div>
+
+      <!-- 4 Jurusan Beserta Gambar -->
+      <h2 class="section-title">Program Keahlian (4 Jurusan Utama)</h2>
+      <div class="grid-container">
+        <div class="card">
+          <img class="editable-img" src="https://smkpgri2geneng-ngawi.sch.id/media_library/albums/large/8df35a2a25312013503ff6cd1c74bc8d.jpg" alt="TKJ">
+          <div class="card-body">
+            <div class="card-title editable">Teknik Komputer & Jaringan (TKJ)</div>
+            <div class="card-desc editable">Jurusan Teknik Komputer dan Jaringan (TKJ) merupakan program keahlian yang berfokus pada perakitan, instalasi, konfigurasi, dan perawatan perangkat komputer serta jaringan berbasis kabel maupun nirkabel.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://smkpgri2geneng-ngawi.sch.id/media_library/albums/large/c4be29cacbb40fa4f6d9e8e6f116b414.jpeg" alt="TKR">
+          <div class="card-body">
+            <div class="card-title editable">Teknik Kendaraan Ringan (TKR)</div>
+            <div class="card-desc editable">Jurusan Teknik Kendaraan Ringan Otomotif (TKRO) merupakan program keahlian yang berfokus pada perawatan, perbaikan, dan sistem kerja kendaraan ringan, baik berbahan bakar bensin maupun diesel.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://smkpgri2geneng-ngawi.sch.id/media_library/albums/large/a7e14084855e394c6d039136aef58e66.jpg" alt="TAB">
+          <div class="card-body">
+            <div class="card-title editable">Teknik Alat Berat (TAB)</div>
+            <div class="card-desc editable">Jurusan Teknik Alat Berat merupakan program keahlian yang berfokus pada pemahaman, perawatan, dan perbaikan mesin alat berat, seperti alat berat konstruksi, truk besar, serta mesin-mesin industri skala besar.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://i.ytimg.com/vi/X5PDuH1pOUU/mqdefault.jpg" alt="TPM">
+          <div class="card-body">
+            <div class="card-title editable">Teknik Pemesinan (TPM)</div>
+            <div class="card-desc editable">Jurusan Teknik Pemesinan merupakan program keahlian yang berfokus pada pengoperasian, perawatan, dan pembuatan komponen mesin menggunakan berbagai peralatan produksi seperti mesin frais, mesin bubut, mesin CNC, mesin router, serta  pengelasan.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Fasilitas Sekolah Beserta Gambar -->
+      <h2 class="section-title">Fasilitas Sekolah</h2>
+      <div class="grid-container">
+        <div class="card">
+          <img class="editable-img" src="https://businessasia.co.id/wp-content/uploads/2024/05/Peresmian-jurusan-baru-SMK-PGRI-Geneng_jpeg.jpg" alt="Workshop">
+          <div class="card-body">
+            <div class="card-title editable">Workshop Yang Lengkap & Memadai</div>
+            <div class="card-desc editable">Menghadirkan ruang workshop dengan standar industri yang memadai untuk memastikan setiap siswa siap kerja dan kompeten di bidangnya.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://smkpgri2geneng-ngawi.sch.id/media_library/albums/large/e2ecd4e96d15762c8c2ef9291238d51f.JPG" alt="Karya Siswa">
+          <div class="card-body">
+            <div class="card-title editable">Karya Siswa SMKS PGRI 2 GENENG</div>
+            <div class="card-desc editable">Dari Ruang Kelas ke Pasar Nyata: Wadah bagi siswa menghasilkan produk bernilai dan belajar jiwa enterpreneur yang berguna selamanya.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRldH_N-M4YhYMexuBNdWNXv7kqLzBMID9SCzyJNC9Kcrl6vkFJFvLWpXTP&s=10" alt="LPK">
+          <div class="card-body">
+            <div class="card-title editable">LPK MGM NGAWI</div>
+            <div class="card-desc editable">Wujudkan mimpimu ke Negeri Sakura tanpa perlu bingung cari lembaga luar. Sekolah kami memfasilitasi siswanya secara mandiri melalui LPK terintegrasi—siap bahasa, siap kerja, siap sukses!</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="editable-img" src="https://smkpgri2geneng-ngawi.sch.id/media_library/albums/large/120a9787b290e211279d936ac3dabb5b.jpg" alt="Gedung Olahraga">
+          <div class="card-body">
+            <div class="card-title editable">Lapangan Olahraga Serbaguna</div>
+            <div class="card-desc editable">Bakat hebat butuh fasilitas yang tepat! Sekolah kami dilengkapi dengan gedung olahraga terpadu yang modern untuk mendukung kenyamanan siswa dalam berlatih dan mencetak prestasi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SHOPEE GRIDA -->
+      <div id="shopee" class="tab-content">
+        <h2 class="section-title">Shopee Grida - Produk Karya Siswa</h2>
+
+        <div class="shopee-grid">
+          
+          <!-- Produk 1 -->
+          <div class="shopee-card">
+            <div class="badge-tag">Karya Siswa</div>
+            <img class="editable-img" src="https://down-id.img.susercontent.com/file/id-11134207-81ztq-mfdau0ebym8c94@resize_w450_nl.webp" alt="Servis PC">
+            <div class="shopee-card-body">
+              <div class="shopee-title editable">TROLI KUP 200KG/TROLI BARANG</div>
+              <div class="shopee-desc editable">TROLI KUP 200KG
+
+
+
+bahan:
+
+handle pipa diameter 21mm, SCH40, plat SS400 3mm.
+
+alas troli plat bordes 3mm, rangka alas holo 20x20, tebal 1,2 mm
+
+roda karet 4 inch depan belok, belakang diam.
+
+pegangan dapat dilipat sehingga memudahkan penyimpanan.
+
+cocok digunakan untuk perkantoran,pergudangan dll.
+
+
+
+bahan kuat, kekuatan 200kg, pengelasan rapi dan pakcing aman.
+
+berat terkena volume 20kg</div>
+              <div class="shopee-price-row">
+                <span class="shopee-price editable">Rp 400.000</span>
+                <a href="https://shopee.co.id/TROLI-KUP-200KG-TROLI-BARANG-TROLI-PERKANTORAN-TROLI-ATK-i.299495486.42722727209?extraParams=%7B%22display_model_id%22%3A286846006906%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztq-mfdau0ebym8c94" target="_blank" class="btn-buy" style="text-decoration: none; display: inline-block;">Beli Sekarang</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 2 -->
+          <div class="shopee-card">
+            <div class="badge-tag">Karya Siswa</div>
+            <img class="editable-img" src="https://down-id.img.susercontent.com/file/id-11134207-81ztk-mf88gf3hhj4f78@resize_w450_nl.webp" alt="Servis Mobil">
+            <div class="shopee-card-body">
+              <div class="shopee-title editable">TROLI BARANG/TROLI PERTANIAN SERBAGUNA</div>
+              <div class="shopee-desc editable">TROLI PERTANIAN 200KG Serbaguna Roda 6"
+
+Bahan Besi pipa air 3/4"
+
+Tebal 2mm
+
+ukuran:
+
+Tinggi:120 cm
+
+Lebar:38 cm
+
+Tebal plat 3 mm
+
+roda karet 6"
+
+bisa Costom Size/order
+
+
+
+cocok digunakan diarea pertanian mengangkut Gabah,Beras,Pupuk dll, bisa juga digunakan untuk Pertokoan dan Pasar.
+
+
+
+Bahan kuat, kekuatan 200kg, pengelasan rapi dan packing aman.
+
+berat terkena volume 20kg</div>
+              <div class="shopee-price-row">
+                <span class="shopee-price editable">Rp 400.000</span>
+<a href="https://shopee.co.id/TROLI-BARANG-TROLI-LORRI-TROLI-PERTANIAN-SERBA-GUNA-i.299495486.27953561986?extraParams=%7B%22display_model_id%22%3A246072998654%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztk-mf88gf3hhj4f78" target="_blank" class="btn-buy" style="text-decoration: none; display: inline-block;">Beli Sekarang</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 3 -->
+          <div class="shopee-card">
+            <div class="badge-tag">Karya Siswa</div>
+            <img class="editable-img" src="https://down-id.img.susercontent.com/file/id-11134207-82251-mhsvb18h8zr47b@resize_w450_nl.webp" alt="Servis Motor">
+            <div class="shopee-card-body">
+              <div class="shopee-title editable">KOMPOR BIOMASSA BERDIAMETER 20CM/28CM</div>
+              <div class="shopee-desc editable">kompor berbahan bakar wood kayu/pellet kayu dan briket batok kelapa atau arang kayu yang ramah lingkungan.
+
+ukuran
+
+diameter tungku : 20cm
+
+tinggi kompor : 30cm
+
+lebar kompor : 26cm
+
+besi siku kompor : 3cm
+
+tebal besi siku : 2mm
+
+tebal plat kompor : 2mm
+
+kapasitas beban :5-10kg
+
+ukuran blower:6,5cm persegi
+
+
+
+
+
+ukuran:
+
+diameter tungku:28cm
+
+tinggi kompor:30cm
+
+lebar kompor:28cm
+
+besi siku kompor:4cm
+
+tebal besi siku:3mm
+
+tebal plat:2mm
+
+kapasitas beban: 15-20kg
+
+ukuran blower: 9,5cm persegi
+
+varian warna: Hitam Doff
+
+DESAIN BISA DIBONGKAR PASANG
+
+
+
+kompor ini sangat cocok untuk pedagang kuliner dan home industri kuliner karena tidak mengeluarkan asap,bau dan jelaga.
+
+
+
+kompor ini dilengkapi dengan blower dan tekanan pengatur suhu api silahkan cekout sesuai dengan kebutuhan anda..</div>
+              <div class="shopee-price-row">
+                <span class="shopee-price editable">Rp 250.000-300.000</span>
+<a href="https://shopee.co.id/Kompor-Biomassa-Ramah-Lingkungan-Diameter-20cm-28cm-i.299495486.40222952929?extraParams=%7B%22display_model_id%22%3A276865557112%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82251-mhsvb18h8zr47b" target="_blank" class="btn-buy" style="text-decoration: none; display: inline-block;">Beli Sekarang</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 4 -->
+          <div class="shopee-card">
+            <div class="badge-tag">Karya Siswa</div>
+            <img class="editable-img" src="https://down-id.img.susercontent.com/file/id-11134207-81zte-mfb7dtlromq7f0@resize_w450_nl.webp" alt="Bubut">
+            <div class="shopee-card-body">
+              <div class="shopee-title editable">BAKARAN SATE/SOSIS/JAGUNG MURAH</div>
+              <div class="shopee-desc editable">BAKARAN SATE ANTI KARAT
+
+Anda menginginkan sate yang matang merata dengan kelezatan yang tiada tanding?
+
+Gunakan Bakaran/Pemanggang Sate Besi Super Kotak Anti Karat 
+
+Praktis Dan Mudah di Gunakan
+
+
+
+panggangan ini memiliki desain simpel tapi sangat handal untuk membakar berbagai menu bakaran seperti sate,sosis,jagung,ayam bakar dll.
+
+bahan tidak mudah berkarat,bahan berkualitas,tahan lama dan mudah dibawa kemana saja.
+
+
+
+Spesifikasi :
+
+Ukuran SEDANG
+
+Panjang 40cm
+
+Lebar 11cm
+
+Tinggi 7 cm</div>
+              <div class="shopee-price-row">
+                <span class="shopee-price editable">Rp 20.000</span>
+<a href="https://shopee.co.id/BAKARAN-SATE-SOSIS-JAGUNG-MURAH-i.299495486.25482598359?extraParams=%7B%22display_model_id%22%3A241073334231%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81zte-mfb7dtlromq7f0" target="_blank" class="btn-buy" style="text-decoration: none; display: inline-block;">Beli Sekarang</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pop-up Detail Produk -->
+        <div id="productModal" class="modal-overlay">
+          <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div class="modal-body">
+              <div class="modal-img-container">
+                <img id="modalImg" src="" alt="Gambar Produk">
+              </div>
+              <div class="modal-info">
+                <h2 id="modalTitle" style="color: #000000; font-size: 20px;">Judul Produk</h2>
+                <div class="modal-price" id="modalPrice">Rp 0</div>
+                <p id="modalDesc" style="margin: 10px 0 15px; color: #444444; line-height: 1.5; font-size: 14px;"></p>
+                
+                <div style="margin-bottom: 15px;">
+                  <label style="font-weight: bold; display: block; margin-bottom: 5px; font-size: 13px;">Jumlah Pesanan:</label>
+                  <input type="number" id="modalQty" value="1" min="1" style="width: 80px; padding: 8px; border: 1.5px solid #000; border-radius: 4px; font-weight: bold;">
+                </div>
+
+                <button class="btn-confirm-buy" onclick="orderViaWA()">🛒 Pesan Sekarang via WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    <!-- TAB 3: JADWAL STORING -->
+    <div id="jadwal" class="tab-content">
+      <h2 class="section-title">Jadwal Storing Sekolah</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hari</th>
+            <th>Jenis Kegiatan Storing</th>
+            <th>Siswa</th>
+            <th>Jam Pelaksanaan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable">Senin</td>
+            <td class="editable">Memperbaiki kabel LAN di Puskesmas Geneng</td>
+            <td class="editable">Lintang & Zahra</td>
+            <td class="editable">08.00 - 12.00 WIB</td>
+          </tr>
+          <tr>
+            <td class="editable">Kamis</td>
+            <td class="editable">Memperbaiki jaringan Wifi di kantor Kecamatan Geneng</td>
+            <td class="editable">Lintang & briyan</td>
+            <td class="editable">09.00 - 13.00 WIB</td>
+          </tr>
+          <tr>
+            <td class="editable">Jumat</td>
+            <td class="editable">Pemeriksaan kabel LAN di SDN KENITEN 2</td>
+            <td class="editable">Lintang & Refa</td>
+            <td class="editable">08.00 - 10.00 WIB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 4: LOGIN -->
+    <div id="login" class="tab-content">
+      <div id="loginCard" class="login-card">
+        <h2>Login Akun Grida</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Masukkan username..." required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan password..." required>
+          </div>
+          <button type="submit" class="btn-submit">Masuk</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SMK PGRI 2 GENENG. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Menghubungkan file JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
